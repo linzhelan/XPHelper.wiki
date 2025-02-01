@@ -7,9 +7,10 @@
 ClassUtils.findClass("kotlin.jvm.functions.Function0"))
 //是否是常用类 可以在大性能消耗场景排除一些无关紧要的安卓自带类
 ClassUtils.isCommonlyUsedClass(String className)
-```
-```java
+``` 
+---
 ### 方法工具 `MethodUtils`
+```java
 查找方法
 ```java
         Method activityCreateMethod = MethodUtils.create(Activity.class)//指定从什么类查找 可以入参String Class Object
@@ -37,6 +38,7 @@ ClassUtils.isCommonlyUsedClass(String className)
                 .returnType(ClassUtils.findClass("mqq.app.AppRuntime"))
                 .callFirst(application);//调用实例方法 如果有参数跟在对象后面就行
 ```
+---  
 ### 字段工具 `FieldUtils`
 获取字段值 kotlin编写
 ```kotlin
@@ -67,7 +69,7 @@ ClassUtils.isCommonlyUsedClass(String className)
 
             ).first()
 ```
---- 
+---   
 ### 反射工具附带的静态方法
 `ConstructorUtils`
 - Object newInstance(Class<?> fromClass, Class<?>[] paramTypes, Object... args) //new一个新实例
