@@ -1,0 +1,33 @@
+# Dexkit
+## 通过XpHelper使用Dexkit来查找被混淆的方法
+以下任何使用到dexkit都会自动回收 回收策略是 10秒内未使用则自动释放 想要更改可以查看文档底部
+
+查找被混淆的方法  
+### 推荐直接使用 `MethodFinder` 因为自带缓存和自动管理Dexkit的内存
+```kotlin
+        Method targetMethod = MethodFinder.build()
+                .invokeMethods(getClass().getDeclaredMethods())//这个方法调用的方法
+                .declaredClass(ClassUtils.findClass("a.b.c.a"))//这个方法在哪个类
+                .callMethods(getClass().getDeclaredMethods())//这个方法被哪些方法调用
+                .usingNumbers(1,2,3)//这个方法调用的数字
+                .useString("use String")//这个方法调用的字符串
+                .searchPackages("a.b.c","c.c.a")//在指定包查找
+                .methodName("getOrder")//这个方法名
+                .excludePackages("c.g.t")//排除的包
+                .firstOrNull();
+```
+---
+### 其他姿势使用  
+
+所有方法都可以允许被重复调用    
+调用 `DexFinder.create(String apkPath)` 方法来进行初始化 注意 这种主动初始化不会自动回收Dexkit的内存(暂时) 适合apk大 提前准备DexKit反混淆的场景   
+也可以调用 `DexFinder.getDexKitBridge()` 来获取会自动回收的 `DexKitBridge` 实例对象 然后按自己的方式使用DexKit  
+主动释放内存调用 `DexFinder.close()` 即可  
+
+---
+如果不希望自动回收内存 而是总是自己主动回收 可以把回收时间设置长一点
+调用 `DexFinder.setAutoCloseTime(long time)` 即可 单位是毫秒 超过此时间未使用会进行回收  
+
+如果宿主版本变更 需要调用 `DexFinder.clearCache()` 来清空Dexkit查找过的方法缓存
+
+
