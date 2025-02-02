@@ -1,5 +1,8 @@
  ## 开始使用
-
+ - [Field Method Constructor工具](https://github.com/suzhelan/XPHelper/wiki/Reflect-Utils) 
+ - [Activity代理与注入Res](https://github.com/suzhelan/XPHelper/wiki/ActivityProxy-And-Res-Inject)
+ - [Dexkit查找混淆方法](https://github.com/suzhelan/XPHelper/wiki/Dexkit)
+ - [配置存储](https://github.com/suzhelan/XPHelper/wiki/Config)
 ### 引入依赖
 项目的根目录 `setting.gralde` 添加
 ```gradle
