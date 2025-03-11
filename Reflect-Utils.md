@@ -71,22 +71,28 @@ ClassUtils.isCommonlyUsedClass(String className)
 ```
 ---   
 ### 反射工具附带的静态方法
-`ConstructorUtils`
-- Object newInstance(Class<?> fromClass, Class<?>[] paramTypes, Object... args) //new一个新实例
-- Object newInstance(Class<?> fromClass, Object... args) //new一个新实例 根据传入的参数判断类型
+| 工具类          | 方法名                     | 参数列表                                                                 | 返回类型 | 说明                                       |
+|-----------------|---------------------------|--------------------------------------------------------------------------|----------|--------------------------------------------|
+| **ConstructorUtils** | newInstance             | Class<?> fromClass, Class<?>[] paramTypes, Object... args               | Object   | 根据参数类型创建新实例                    |
+| **ConstructorUtils** | newInstance             | Class<?> fromClass, Object... args                                     | Object   | 根据传入参数自动匹配类型创建新实例        |
 
-`FieldUtils`
-- Field getFieldByDescriptor(String desc)//通过Smali语法的字段签名获取字段
-- Field getFieldByDescriptor(String desc, ClassLoader classLoader)
-- String getDescriptor(Field field) //获取字段签名
-- T getField(Object targetObj, String fieldName, Class<?> fieldType) //获取字段值 对象,字段名,字段类型
-- void setField(Object target, String fieldName, Object value) //设置字段值 最后一个参数是设置后的值
-- T getFirstType(Object runtimeObj, Class<?> fieldType) //获取首个匹配该类型的字段值
-- void setFirstType(Object target, Object value)
+---
 
-`MethodUtils`
-- Method getMethodByDescriptor(String desc)
-- Method getMethodByDescriptor(String desc,ClassLoader classLoader)
-- String getDescriptor(Method method)
+| 工具类          | 方法名                     | 参数列表                                                                 | 返回类型 | 说明                                       |
+|-----------------|---------------------------|--------------------------------------------------------------------------|----------|--------------------------------------------|
+| **FieldUtils**  | getFieldByDescriptor      | String desc                                                             | Field    | 通过Smali字段签名获取字段                 |
+| **FieldUtils**  | getFieldByDescriptor      | String desc, ClassLoader classLoader                                     | Field    | 带ClassLoader的字段签名获取               |
+| **FieldUtils**  | getDescriptor             | Field field                                                              | String   | 获取字段的Smali签名                       |
+| **FieldUtils**  | getField                  | Object targetObj, String fieldName, Class<?> fieldType                  | T        | 获取指定对象的字段值（需指定类型）        |
+| **FieldUtils**  | setField                  | Object target, String fieldName, Object value                            | void     | 设置字段值（最后一个参数为新值）          |
+| **FieldUtils**  | getFirstType              | Object runtimeObj, Class<?> fieldType                                    | T        | 获取对象中首个匹配类型的字段值            |
+| **FieldUtils**  | setFirstType              | Object target, Object value                                              | void     | 设置首个匹配类型的字段值                  |
 
+---
+
+| 工具类          | 方法名                     | 参数列表                                                                 | 返回类型 | 说明                                       |
+|-----------------|---------------------------|--------------------------------------------------------------------------|----------|--------------------------------------------|
+| **MethodUtils** | getMethodByDescriptor     | String desc                                                             | Method   | 通过Smali方法签名获取方法                 |
+| **MethodUtils** | getMethodByDescriptor     | String desc, ClassLoader classLoader                                     | Method   | 带ClassLoader的方法签名获取               |
+| **MethodUtils** | getDescriptor             | Method method                                                           | String   | 获取方法的Smali签名                       |
 
