@@ -2,19 +2,48 @@
 ## 通过XpHelper使用Dexkit来查找被混淆的方法
 以下任何使用到dexkit都会自动回收 回收策略是 10秒内未使用则自动释放 想要更改可以查看文档底部
 
-查找被混淆的方法  
+查找被混淆的方法
 ### 推荐直接使用 `MethodFinder` 因为自带缓存和自动管理Dexkit的内存
 ```kotlin
         Method targetMethod = MethodFinder.build()
                 .invokeMethods(getClass().getDeclaredMethods())//这个方法调用的方法
                 .declaredClass(ClassUtils.findClass("a.b.c.a"))//这个方法在哪个类
                 .callMethods(getClass().getDeclaredMethods())//这个方法被哪些方法调用
+                .usedFeilds(field,field)
                 .usingNumbers(1,2,3)//这个方法调用的数字
-                .useString("use String")//这个方法调用的字符串
+                .usedString("use String")//这个方法调用的字符串
                 .searchPackages("a.b.c","c.c.a")//在指定包查找
                 .methodName("getOrder")//这个方法名
                 .excludePackages("c.g.t")//排除的包
                 .firstOrNull();
+```
+### 查找混淆字段
+```kotlin
+       val f = FieldFinder.build()
+            .readMethods(method)//读取了这个字段的方法
+            .writeMethods(method)//写入了这个字段的方法
+            .declaredClass("com.sowp.def".toClass())
+            .firstOrNull()
+```
+
+### 如果你是kotlin开发 你可以使用更便捷的姿势调用查找
+```kotlin
+        val startTime = System.currentTimeMillis()
+        val method = DexFinder.findMethod {
+            usedString = arrayOf("com/tencent/mm/ui/PlusSubMenuHelper\$MenuItemView", "compatCallBack")
+            paramCount = 3
+            isParamCount = true
+        }.first()
+        val field = DexFinder.findField {
+            declaredClass = method.declaringClass
+            readMethods = arrayOf(method.toMethodFinder())
+        }.first()
+        val endTime = System.currentTimeMillis()
+        """
+            ${endTime - startTime}ms ->
+            method:${method.descriptor}
+            field:${field.descriptor}
+        """.trimMargin().showToast()
 ```
 ---
 ### 其他姿势使用  
