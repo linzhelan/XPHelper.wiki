@@ -76,15 +76,17 @@ ClassUtils.isCommonlyUsedClass(String className)
 - Object newInstance(Class<?> fromClass, Object... args) //new一个新实例 根据传入的参数判断类型
 
 `FieldUtils`
-- Field getFieldByDesc(String desc)//通过Smali语法的字段签名获取字段
-- Field getFieldByDesc(String desc, ClassLoader classLoader)
+- Field getFieldByDescriptor(String desc)//通过Smali语法的字段签名获取字段
+- Field getFieldByDescriptor(String desc, ClassLoader classLoader)
+- String getDescriptor(Field field) //获取字段签名
 - T getField(Object targetObj, String fieldName, Class<?> fieldType) //获取字段值 对象,字段名,字段类型
 - void setField(Object target, String fieldName, Object value) //设置字段值 最后一个参数是设置后的值
 - T getFirstType(Object runtimeObj, Class<?> fieldType) //获取首个匹配该类型的字段值
 - void setFirstType(Object target, Object value)
 
 `MethodUtils`
-- Method getMethodByDesc(String desc)
-- Method getMethodByDesc(String desc, ClassLoader classLoader)
+- Method getMethodByDescriptor(String desc)
+- Method getMethodByDescriptor(String desc,ClassLoader classLoader)
+- String getDescriptor(Method method)
 
 
