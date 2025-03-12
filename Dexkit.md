@@ -3,6 +3,7 @@
 以下任何使用到dexkit都会自动回收 回收策略是 10秒内未使用则自动释放 想要更改可以查看文档底部  
 
 - 所有查找器都是过滤模式 也就是参数可空的 例如ClassFinder,字段和方法只需要包含其中就行,并不需要全写
+- 所有查找器都包含searchPackages和修饰符等通用查询条件 使用boolean existCache()可以确认本次查找是否会命中缓存
 查找被混淆的方法
 ### 推荐直接使用 `MethodFinder` 因为自带缓存和自动管理Dexkit的内存
 ```kotlin
@@ -26,25 +27,37 @@
             .declaredClass("com.sowp.def".toClass())
             .firstOrNull()
 ```
+### 查找混淆的类
+```kotlin
+//懒 还没写 会用上面就会用ClassFinder
+```
+
 
 ### 如果你是kotlin开发 你可以使用更便捷的姿势调用查找
 ```kotlin
+    private fun startFindMethod() {
         val startTime = System.currentTimeMillis()
         val method = DexFinder.findMethod {
             usedString = arrayOf("com/tencent/mm/ui/PlusSubMenuHelper\$MenuItemView", "compatCallBack")
             paramCount = 3
             isParamCount = true
-        }.first()
+        }
         val field = DexFinder.findField {
-            declaredClass = method.declaringClass
-            readMethods = arrayOf(method.toMethodFinder())
-        }.first()
+            declaredClass = method.firstOrNull().declaringClass
+            readMethods = arrayOf(method)
+        }
+        val clazz = DexFinder.findClass {
+            fields = arrayOf(field)
+            methods = arrayOf(method)
+        }
         val endTime = System.currentTimeMillis()
         """
             ${endTime - startTime}ms ->
-            method:${method.descriptor}
-            field:${field.descriptor}
+            ClassHasCache:${clazz.existCache()}-${clazz.firstOrNull().name}
+            MethodHasCache:${method.existCache()}-${method.firstOrNull()}
+            FieldHasCache:${field.existCache()}-${field.firstOrNull()}
         """.trimMargin().showToast()
+    }
 ```
 ---
 ### 其他姿势使用  
