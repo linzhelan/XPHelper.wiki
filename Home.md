@@ -37,7 +37,7 @@ include ':app'
 
 app模块
 ```gradle
-    implementation 'com.github.suzhelan:XpHelper:v1.4'
+    implementation 'com.github.suzhelan:XpHelper:2.1'
 ```
 ---
 ### 开始进行初始化 
