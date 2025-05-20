@@ -72,6 +72,6 @@
 调用 `DexFinder.setAutoCloseTime(long time)` 即可 单位是毫秒 超过此时间未使用会进行回收  
 
 如果宿主版本变更 需要调用 `DexFinder.clearCache()` 来清空Dexkit查找过的方法缓存
-* 在最新的xphelper无需自己调用,检测到版本变更会自动更新
+* 在最新的xphelper无需自己调用,检测到版本变更会自动清缓存触发重新查找
 
 
