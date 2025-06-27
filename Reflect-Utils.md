@@ -11,8 +11,6 @@ ClassUtils.isCommonlyUsedClass(String className)
 ---
 ### 方法工具 `MethodUtils`
 ```java
-查找方法
-```java
         Method activityCreateMethod = MethodUtils.create(Activity.class)//指定从什么类查找 可以入参String Class Object
                 .returnType(void.class)//返回类型
                 .params(Bundle.class)//参数列表
