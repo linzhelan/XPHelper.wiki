@@ -1,5 +1,5 @@
 ## 启动未注册在manifest清单的Activity
-在初始化之后 你可以将自己的的 `Activity` 继承 `top.sacz.xphelper.activity.BaseActivity`  
+在初始化之后 你可以将自己的的 `Activity` 继承 `top.sacz.xphelper.activity.BaseActivity`,如果是Compose请继承 `BaseComposeActivity`
 这样便可以在宿主正常启动Activity
 ```java
 import android.os.Bundle;
@@ -14,6 +14,24 @@ public class ModuleActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_module);
+    }
+}
+```
+
+如果想使用Compose Activity
+```
+class ModuleActivity : BaseComposeActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            QStoryTheme {
+                Scaffold { contentPadding ->
+                    Column(modifier = Modifier.padding(contentPadding)) {
+                        Text("Hello World!")
+                    }
+                }
+            }
+        }
     }
 }
 ```
